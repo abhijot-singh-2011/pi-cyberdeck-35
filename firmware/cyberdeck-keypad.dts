@@ -1,0 +1,44 @@
+/dts-v1/;
+/plugin/;
+
+/ {
+    compatible = "brcm,bcm2711";
+
+    fragment@0 {
+        target-path = "/";
+        __overlay__ {
+            keypad: cyberdeck-keypad {
+                compatible = "gpio-matrix-keypad";
+                debounce-delay-ms = <10>;
+                col-scan-delay-us = <5>;
+
+                row-gpios = <&gpio 5 0>,  /* Row 0 - GPIO 5 */
+                            <&gpio 6 0>,  /* Row 1 - GPIO 6 */
+                            <&gpio 13 0>, /* Row 2 - GPIO 13 */
+                            <&gpio 19 0>, /* Row 3 - GPIO 19 */
+                            <&gpio 26 0>; /* Row 4 - GPIO 26 */
+
+                col-gpios = <&gpio 17 0>, /* Col 0 - GPIO 17 */
+                            <&gpio 27 0>, /* Col 1 - GPIO 27 */
+                            <&gpio 22 0>, /* Col 2 - GPIO 22 */
+                            <&gpio 12 0>, /* Col 3 - GPIO 12 */
+                            <&gpio 16 0>, /* Col 4 - GPIO 16 */
+                            <&gpio 20 0>, /* Col 5 - GPIO 20 */
+                            <&gpio 21 0>; /* Col 6 - GPIO 21 */
+
+                linux,keymap = <
+                    /* Row 0: Q, W, E, R, T, Y, U */
+                    0x00000010 0x00010011 0x00020012 0x00030013 0x00040014 0x00050015 0x00060016
+                    /* Row 1: A, S, D, F, G, H, J */
+                    0x0100001e 0x0101001f 0x01020020 0x01030021 0x01040022 0x01050023 0x01060024
+                    /* Row 2: Z, X, C, V, B, N, M */
+                    0x0200002c 0x0201002d 0x0202002e 0x0203002f 0x02040030 0x02050031 0x02060032
+                    /* Row 3: I, O, P, K, L, Backspace, Enter */
+                    0x03000017 0x03010018 0x03020019 0x03030025 0x03040026 0x0305000e 0x0306001c
+                    /* Row 4: Esc, Tab, Shift, Space, Ctrl, Alt (Fn), Slash */
+                    0x04000001 0x0401000f 0x0402002a 0x04030039 0x0404001d 0x04050064 0x04060035
+                >;
+            };
+        };
+    };
+};
